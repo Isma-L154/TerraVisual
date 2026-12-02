@@ -55,6 +55,8 @@
     "printWidth": 100
   },
   "overrides": {
-    "sharp": "0.35.5"
+    "sharp": "0.35.5",
+    "ws": "8.23.0",
+    "minimatch": "11.0.9"
   }
 }
