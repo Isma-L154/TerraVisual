@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Background, Controls, ReactFlow, type NodeChange } from '@xyflow/react';
+import { Background, Controls, ReactFlow, type NodeChangeset } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 
 import type { InfraModel } from '../model';
@@ -107,11 +107,10 @@ export function Diagram({ model, selectedId, onSelect, onSummarised }: DiagramPr
         // Nodes are controlled, so React Flow only reports selection; applying
         // it here, to the `selectedId` the editor and outline also read, is
         // what makes clicking or pressing Enter on a node do anything.
-        onNodesChange={(changes: NodeChange<DiagramNode>[]) => {
+        onNodesChange={(changes: NodeChangeset<DiagramNode>) => {
           let next: string | null | undefined;
 
-          for (const change of changes) {
-            if (change.type !== 'select') continue;
+          for (const change of changes.getByType('select')) {
             // A click on B arrives as "deselect A, select B", in that order,
             // so the last selection in the batch is the one that counts.
             if (change.selected) next = change.id;
