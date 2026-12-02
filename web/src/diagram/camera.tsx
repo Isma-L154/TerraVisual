@@ -1,5 +1,5 @@
 import { useEffect, type RefObject } from 'react';
-import { useReactFlow, useStore, type FitViewOptions } from '@xyflow/react';
+import { useReactFlow, useViewportStore, type FitViewOptions } from '@xyflow/react';
 
 import type { DiagramNode } from './toFlow';
 
@@ -46,8 +46,8 @@ type FollowCameraProps = {
 export function FollowCamera({ bounds, following }: FollowCameraProps) {
   const { fitView } = useReactFlow();
   // The pane's size too: resizing the split or the window should not crop.
-  const width = useStore((state) => state.width);
-  const height = useStore((state) => state.height);
+  const width = useViewportStore((state) => state.width);
+  const height = useViewportStore((state) => state.height);
 
   // React Flow queues the fit until the new nodes have been measured.
   useEffect(() => {
